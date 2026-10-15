@@ -17,6 +17,15 @@ h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0;co
 h1{font-size:clamp(40px,7vw,68px)}h2{font-size:clamp(32px,5vw,46px)}h3{font-size:26px}
 .btn{display:inline-block;background:linear-gradient(90deg,#e66cf0,var(--roxo2));color:#fff;text-decoration:none;font-family:'Baloo 2';font-weight:800;font-size:24px;padding:16px 34px;border-radius:999px;box-shadow:0 12px 24px rgba(122,18,214,.28)}
 .btn:hover{filter:brightness(1.06)}
+.btn2{display:inline-block;background:#fff;color:#128c4a;text-decoration:none;font-family:'Baloo 2';font-weight:800;font-size:20px;padding:14px 28px;border-radius:999px;border:3px solid #25d366}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.demo{background:#fff}.demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.word{border:0;cursor:pointer;background:var(--rosac);border-radius:22px;padding:18px 8px;text-align:center;font-family:inherit;transition:transform .15s}
+.word:active,.word.on{transform:scale(.95);background:var(--amar)}
+.word span{display:block;font-size:52px;line-height:1.1}.word b{display:block;font-family:'Baloo 2';font-size:26px;color:var(--roxo)}.word i{font-style:normal;color:var(--suave);font-weight:800}
+@media(max-width:640px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
+.bar .btn2{font-size:16px;padding:9px 16px}
+@media(max-width:480px){.bar>div:first-child{display:none}.bar{justify-content:center}.bar .btn{font-size:17px;padding:10px 18px}}
 .eyebrow{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--roxo2)}
 section{padding:72px 0}
 .hero{background:linear-gradient(180deg,var(--azul),var(--rosac) 60%,var(--amar));padding:56px 0 80px}
@@ -59,7 +68,7 @@ footer{padding:40px 0 110px;text-align:center;font-size:14px;color:var(--suave)}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','192744874953400');fbq('track','PageView');
 fbq('track','ViewContent',{content_name:'Pequenos Aprendizes',value:37,currency:'BRL'});
-document.addEventListener('click',function(e){var a=e.target.closest('a[href*="pay.kiwify.com.br"]');if(a)fbq('track','InitiateCheckout',{content_name:'Pequenos Aprendizes',value:37,currency:'BRL'});});
+var _ic=false;document.addEventListener('click',function(e){var a=e.target.closest('a[href*="pay.kiwify.com.br"]');if(a&&!_ic){_ic=true;fbq('track','InitiateCheckout',{content_name:'Pequenos Aprendizes',value:37,currency:'BRL'});}var w=e.target.closest('a[href*="wa.me"]');if(w)fbq('track','Contact',{content_name:'Pequenos Aprendizes'});});
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=192744874953400&ev=PageView&noscript=1"/></noscript>
 </head>
@@ -70,11 +79,25 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 <span class="eyebrow">App de inglês para crianças de 2 a 8 anos</span>
 <h1 style="margin-top:12px">Tempo de tela que <span style="color:var(--rosa)">ensina</span> inglês brincando</h1>
 <p class="sub">Imagem, áudio com a pronúncia de cada palavra e tradução em português. Seu filho toca, ouve, repete e aprende, mesmo que você não fale inglês.</p>
-<a class="btn" href="https://pay.kiwify.com.br/gCKcvON">Quero o app por R$ 37</a>
+<div class="ctas"><a class="btn" href="#teste">Testar grátis 👇</a><a class="btn2" href="https://wa.me/5545999849885?text=Oi!%20Vi%20o%20app%20Pequenos%20Aprendizes%20e%20quero%20saber%20mais%20%F0%9F%98%8A">💬 Tirar dúvida no WhatsApp</a></div>
 <div class="chips"><span class="chip">🎓 12 categorias</span><span class="chip">🔊 Áudio em inglês</span><span class="chip">✏️ Atividade</span><span class="chip">📱 Sem instalar nada</span></div>
 </div>
 <div class="phones"><div class="phone"><img src="img/home.jpg" alt="Tela inicial do app com as categorias"></div><div class="phone"><img src="img/animals.jpg" alt="Tela da palavra Dog com botão para ouvir"></div><div class="phone"><img src="img/practice.jpg" alt="Tela da atividade Complete a Palavra"></div></div>
 </div></header>
+
+<section class="demo" id="teste"><div class="wrap" style="text-align:center">
+<span class="eyebrow">Teste com seu filho agora</span>
+<h2 style="margin-top:10px">Toque na figura e ouça em inglês 🔊</h2>
+<p class="sub" style="margin:10px auto 0;max-width:620px">É assim que funciona no app: a criança toca, ouve a pronúncia e vê a tradução. Ligue o som do celular!</p>
+<div class="demo-grid">
+<button class="word" data-w="Dog"><span>🐶</span><b>Dog</b><i>Cachorro</i></button>
+<button class="word" data-w="Cat"><span>🐱</span><b>Cat</b><i>Gato</i></button>
+<button class="word" data-w="Apple"><span>🍎</span><b>Apple</b><i>Maçã</i></button>
+<button class="word" data-w="Red"><span>🔴</span><b>Red</b><i>Vermelho</i></button>
+</div>
+<p style="font-weight:800;margin-top:22px">No app completo são <b>12 categorias</b>, com atividade e estrelinhas. 🌟</p>
+<div class="ctas" style="justify-content:center;margin-top:8px"><a class="btn" href="https://pay.kiwify.com.br/gCKcvON">Quero o app completo · R$ 37</a><a class="btn2" href="https://wa.me/5545999849885?text=Oi!%20Vi%20o%20app%20Pequenos%20Aprendizes%20e%20quero%20saber%20mais%20%F0%9F%98%8A">💬 Falar no WhatsApp</a></div>
+</div></section>
 
 <section class="dor"><div class="wrap">
 <span class="eyebrow">Você se identifica?</span>
@@ -135,5 +158,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 </div></section>
 
 <footer><div class="wrap">Pequenos Aprendizes · indicado pela Enfermeira Regina · @enfermeirareginarn<br>Pagamento processado com segurança pela Kiwify.</div></footer>
-<div class="bar"><div><b style="font-family:'Baloo 2';font-size:26px;color:var(--roxo)">R$ 37</b><div class="small">acesso imediato</div></div><a class="btn" href="https://pay.kiwify.com.br/gCKcvON">Quero o app</a></div>
+<div class="bar"><div><b style="font-family:'Baloo 2';font-size:26px;color:var(--roxo)">R$ 37</b><div class="small">acesso imediato</div></div><div style="display:flex;gap:8px"><a class="btn2" href="https://wa.me/5545999849885?text=Oi!%20Vi%20o%20app%20Pequenos%20Aprendizes%20e%20quero%20saber%20mais%20%F0%9F%98%8A">💬 WhatsApp</a><a class="btn" href="https://pay.kiwify.com.br/gCKcvON">Quero o app</a></div></div>
+<script>
+(function(){var v;function fala(w){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.8;if(!v){v=speechSynthesis.getVoices().find(function(x){return /^en(-|_)US/i.test(x.lang)})}if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+var ja=false;document.querySelectorAll(".word").forEach(function(b){b.addEventListener("click",function(){fala(b.dataset.w);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},400);if(!ja&&window.fbq){fbq("trackCustom","TestouDemo");ja=true}})})})();
+</script>
 </body></html>
