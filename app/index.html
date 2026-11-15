@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="App gratuito da Enfermeira Regina: mamadas, fraldas, sono, peso, vacinas do 1º ano, gestação e sinais de alerta. Os dados ficam só no seu celular.">
+<meta name="theme-color" content="#2F6B66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meu Bebê">
+<meta property="og:title" content="Meu Bebê em Dia — app gratuito">
+<meta property="og:description" content="Mamadas, fraldas, sono, vacinas e sinais de alerta, com a Enfermeira Regina.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232F6B66'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8D%BC%3C/text%3E%3C/svg%3E">
+<title>Meu Bebê em Dia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one-hand phone app — header with the baby, three tabs, big tap targets */
+:root{
+  --bg:#F6F3EF; --card:#FFFFFF; --ink:#24302E; --soft:#5E6B68; --line:#E3DED7;
+  --sage:#2F6B66; --sage-2:#E3EFEC; --peach:#D9805F; --peach-2:#FBEDE6;
+  --alert:#B3392F; --alert-2:#FBE7E4; --ok:#2E7D4F;
+  --display:'Fraunces',Georgia,serif; --body:'Nunito Sans',system-ui,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141A19; --card:#1D2524; --ink:#ECEFEC; --soft:#A9B4B1; --line:#2E3836;
+  --sage:#7FC1B8; --sage-2:#1F3331; --peach:#EBA287; --peach-2:#3A2A23;
+  --alert:#F08A7E; --alert-2:#3D2220; --ok:#7CCB98; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141A19; --card:#1D2524; --ink:#ECEFEC; --soft:#A9B4B1; --line:#2E3836;
+  --sage:#7FC1B8; --sage-2:#1F3331; --peach:#EBA287; --peach-2:#3A2A23;
+  --alert:#F08A7E; --alert-2:#3D2220; --ok:#7CCB98; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 32px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.brand{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--peach)}
+h1{font-size:1.75rem;line-height:1.1}
+.age{color:var(--soft);font-size:.95rem}
+.age b{color:var(--sage);font-variant-numeric:tabular-nums}
+.edit{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.demo{background:var(--peach-2);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:.88rem;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo button{background:var(--peach);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;color:var(--soft);font:inherit;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:1 0 auto}
+.vax{display:flex;flex-direction:column;gap:2px}
+.vax h3{font-family:var(--body);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--peach);margin:10px 0 2px}
+.wrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.wrow input{min-width:0}
+input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.weeks{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--sage);font-variant-numeric:tabular-nums}
+.ref{font-size:.75rem;color:var(--soft);margin:0}
+.vax .chk input{accent-color:var(--sage)}
+.tabs button[aria-selected="true"]{background:var(--sage);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+h2{font-size:1.2rem}
+.hint{color:var(--soft);font-size:.9rem;margin:0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big button{border:2px solid var(--sage);background:var(--sage-2);color:var(--ink);border-radius:16px;padding:18px 8px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;justify-content:center}
+.big button small{font-weight:600;color:var(--soft);font-size:.8rem}
+.big button.on{background:var(--sage);color:var(--bg)}
+.big button.on small{color:var(--bg)}
+.big button.next{box-shadow:0 0 0 3px var(--peach)}
+.timer{font-family:var(--display);font-size:2.4rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--sage)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.list li:first-child{border-top:0}
+.list .x{background:none;border:0;color:var(--soft);cursor:pointer;font:inherit;padding:0 4px}
+.stat{display:flex;justify-content:space-between;align-items:baseline}
+.stat b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .3s}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:800}
+.pill.ok{background:var(--sage-2);color:var(--ok)}
+.pill.wait{background:var(--peach-2);color:var(--peach)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{width:22px;height:22px;accent-color:var(--alert);flex:none;margin-top:1px}
+.go{background:var(--alert-2);border:2px solid var(--alert);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.go strong{color:var(--alert);font-size:1.05rem}
+textarea,input[type=text],input[type=date]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:150px;font-size:.9rem}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9rem}
+.btn{background:var(--sage);color:var(--bg);border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.promo{background:var(--sage-2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.promo a{color:var(--sage);font-weight:800}
+.foot{color:var(--soft);font-size:.78rem;text-align:center}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">Enfermeira Regina</div>
+      <h1 id="babyName">Meu Bebê em Dia</h1>
+      <div class="age" id="age"></div>
+    </div>
+    <button class="edit" id="editBtn" type="button">Editar bebê</button>
+  </div>
+
+  <div class="demo" id="demo"><span>Você está vendo um <b>exemplo</b>. Os dados ficam só no seu celular.</span><button id="startBtn" type="button">Começar com o meu bebê</button></div>
+
+  <form class="card" id="setup" hidden>
+    <h2>Sobre o seu bebê</h2>
+    <label class="f">Nome do bebê<input type="text" id="inName" maxlength="30" placeholder="Ex.: Helena"></label>
+    <label class="f">Data de nascimento<input type="date" id="inBirth"></label>
+    <p class="hint">Ainda grávida? Deixe o nascimento em branco e preencha a data provável do parto.</p>
+    <label class="f">Data provável do parto<input type="date" id="inDpp"></label>
+    <div class="row"><button class="btn" type="submit">Salvar</button><button class="btn ghost" type="button" id="cancelSetup">Cancelar</button></div>
+  </form>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-gesta" aria-selected="false" type="button">Gestação</button>
+    <button role="tab" id="t-mama" aria-selected="true" type="button">Mamadas</button>
+    <button role="tab" id="t-fralda" aria-selected="false" type="button">Fraldas</button>
+    <button role="tab" id="t-sono" aria-selected="false" type="button">Sono</button>
+    <button role="tab" id="t-peso" aria-selected="false" type="button">Peso</button>
+    <button role="tab" id="t-vacina" aria-selected="false" type="button">Vacinas</button>
+    <button role="tab" id="t-alerta" aria-selected="false" type="button">Alerta</button>
+  </nav>
+
+  <section id="p-mama" class="card">
+    <h2>Mamada agora</h2>
+    <p class="hint" id="nextSide"></p>
+    <div class="big">
+      <button type="button" id="bL" data-side="E">Peito esquerdo<small>tocar para começar</small></button>
+      <button type="button" id="bR" data-side="D">Peito direito<small>tocar para começar</small></button>
+    </div>
+    <div class="timer" id="timer" hidden>00:00</div>
+    <div class="stat"><span>Mamadas hoje</span><b id="mCount">0</b></div>
+    <ul class="list" id="mList"></ul>
+    <p class="hint">Livre demanda: o bebê mama quando pedir. Nos primeiros dias, costuma ser de 8 a 12 vezes em 24 horas (Ministério da Saúde).</p>
+  </section>
+
+  <section id="p-fralda" class="card" hidden>
+    <h2>Fraldas de hoje</h2>
+    <div class="big">
+      <button type="button" id="bXixi">+ Xixi<small id="sXixi">0 hoje</small></button>
+      <button type="button" id="bCoco">+ Cocô<small id="sCoco">0 hoje</small></button>
+    </div>
+    <div class="stat"><span>Fraldas molhadas</span><b><span id="fWet">0</span> <small style="font-size:1rem;color:var(--soft)">de 6</small></b></div>
+    <div class="bar"><i id="fBar" style="width:0%"></i></div>
+    <span id="fPill" class="pill wait"></span>
+    <ul class="list" id="fList"></ul>
+    <p class="hint">Depois do 5º dia de vida: 6 ou mais fraldas molhadas em 24 horas, com xixi clarinho, mostram que o bebê está mamando bem. Poucas fraldas, xixi escuro ou bebê sonolento demais para mamar: procure atendimento hoje.</p>
+  </section>
+
+  <section id="p-gesta" class="card" hidden>
+    <h2>Minha gestação</h2>
+    <div id="gWeeks"></div>
+    <h2 style="margin-top:6px">Contador de contrações</h2>
+    <p class="hint">Toque quando a contração começar e toque de novo quando ela passar.</p>
+    <button class="btn" type="button" id="cBtn">Começou a contração</button>
+    <div class="timer" id="cTimer" hidden>00:00</div>
+    <span id="cPill" class="pill wait" hidden></span>
+    <ul class="list" id="cList"></ul>
+    <p class="hint">Uma referência comum é ir para a maternidade quando as contrações vêm a cada 5 minutos, duram cerca de 1 minuto e seguem assim por 1 hora. Siga sempre a orientação da sua equipe do pré-natal.</p>
+    <div class="go">
+      <strong>Vá para a maternidade agora se:</strong>
+      <span>a bolsa romper (perda de líquido) · tiver sangramento · o bebê mexer menos que o normal · tiver dor de cabeça forte, visão embaçada ou inchaço de repente · tiver febre.</span>
+    </div>
+    <h2 style="margin-top:6px">Mala da maternidade</h2>
+    <div id="mala"></div>
+    <p class="ref">Confira também a lista que a sua maternidade pede.</p>
+  </section>
+
+  <section id="p-sono" class="card" hidden>
+    <h2>Sono do bebê</h2>
+    <button class="btn" type="button" id="sBtn">Dormiu agora</button>
+    <div class="timer" id="sTimer" hidden>00:00</div>
+    <div class="stat"><span>Sono nas últimas 24 horas</span><b id="sTotal">0 h</b></div>
+    <ul class="list" id="sList"></ul>
+    <div class="promo" style="padding:12px">
+      <strong>Sono seguro em 3 passos</strong>
+      <span>1. Sempre de barriga para cima. 2. Berço livre: sem travesseiro, protetor, bicho de pelúcia ou cobertor solto. 3. No mesmo quarto dos pais, no berço dele. (Sociedade Brasileira de Pediatria)</span>
+    </div>
+    <p class="hint">O recém-nascido dorme de 14 a 17 horas por dia, em vários cochilos, e acorda para mamar. Isso é o normal.</p>
+  </section>
+
+  <section id="p-peso" class="card" hidden>
+    <h2>Peso do bebê</h2>
+    <div class="wrow">
+      <label class="f">Data<input type="date" id="wDate"></label>
+      <label class="f">Peso (kg)<input type="number" id="wKg" step="0.005" min="0.5" max="20" inputmode="decimal" placeholder="3,350"></label>
+      <button class="btn" type="button" id="wAdd">Anotar</button>
+    </div>
+    <ul class="list" id="wList"></ul>
+    <p class="hint">Nos primeiros dias o bebê perde um pouco de peso, e costuma recuperar o peso do nascimento até cerca de 2 semanas. Leve estas anotações nas consultas.</p>
+  </section>
+
+  <section id="p-vacina" class="card" hidden>
+    <h2>Vacinas do 1º ano</h2>
+    <p class="hint">Marque cada vacina quando o bebê tomar.</p>
+    <div class="vax" id="vax"></div>
+    <p class="ref">Calendário Nacional de Vacinação, Ministério da Saúde (2026). O calendário pode mudar: confira sempre na Caderneta da Criança e na sua UBS.</p>
+  </section>
+
+  <section id="p-alerta" class="card" hidden>
+    <h2>Sinais de alerta</h2>
+    <p class="hint">Marque o que está acontecendo agora.</p>
+    <div id="signs"></div>
+    <div class="go" id="go" hidden>
+      <strong>Procure atendimento hoje.</strong>
+      <span>Leve a Caderneta da Criança e o resumo abaixo. Em emergência, ligue 192 (SAMU).</span>
+    </div>
+    <h2 style="margin-top:4px">Resumo para o pronto-socorro</h2>
+    <div class="row">
+      <label class="f">Temperatura<input type="text" id="inTemp" placeholder="Ex.: 37,8 °C às 14h"></label>
+      <label class="f">Remédio e dose<input type="text" id="inMed" placeholder="Nenhum"></label>
+    </div>
+    <textarea id="summary" readonly aria-label="Resumo"></textarea>
+    <button class="btn" type="button" id="copyBtn">Copiar resumo</button>
+  </section>
+
+  <div class="promo">
+    <h2>Amamentar sem dor</h2>
+    <span>No curso <b>Amamentação com Leveza</b> eu te mostro a pega, as posições e o que fazer nos primeiros dias, com calma e passo a passo.</span>
+    <a href="https://pay.cakto.com.br/9erjg23_995945" target="_blank" rel="noopener">Quero o curso Amamentação com Leveza →</a>
+  </div>
+  <p class="foot">Regina Kurmann · Enfermeira e professora há 40 anos.<br>Este aplicativo ajuda a observar e anotar. Ele não substitui a consulta com o pediatra.</p>
+</div>
+
+<script>
+(function(){
+const KEY='meubebe-v1';
+const SIGNS=[
+ 'Febre de 37,5 °C ou mais (bebê com menos de 3 meses)',
+ 'Respiração rápida, gemendo ou com a costela afundando',
+ 'Lábios ou pele arroxeados',
+ 'Muito molinho, difícil de acordar ou recusando mamar',
+ 'Poucas fraldas molhadas ou xixi escuro',
+ 'Vômito em jato ou com sangue',
+ 'Sangue nas fezes',
+ 'Amarelão que aumenta ou chega na barriga e nas pernas',
+ 'Umbigo com pus, vermelhidão ao redor ou mau cheiro',
+ 'Moleira estufada ou convulsão'
+];
+const now=Date.now(), H=3600e3;
+function sample(){
+  const d=new Date();d.setDate(d.getDate()-8);
+  return {demo:true,name:'Helena',birth:dISO(-8),
+    feeds:[{s:'E',t:now-7.2*H,d:14},{s:'D',t:now-4.6*H,d:18},{s:'E',t:now-2.1*H,d:12}],
+    diapers:[{k:'x',t:now-6.5*H},{k:'c',t:now-6*H},{k:'x',t:now-4*H},{k:'x',t:now-1.5*H}],
+    active:null,signs:[],temp:'',med:'',
+    sleeps:[{t:now-9*H,e:now-7.4*H},{t:now-4.2*H,e:now-2.4*H}],sleeping:null,
+    weights:[{d:dISO(-8),kg:3.35},{d:dISO(-5),kg:3.12},{d:dISO(-1),kg:3.36}],
+    vax:['bcg','hepb'],dpp:'',contr:[],cActive:null,mala:[]};
+}
+function dISO(off){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function blank(){return {demo:false,name:'',birth:'',dpp:'',feeds:[],diapers:[],active:null,signs:[],temp:'',med:'',sleeps:[],sleeping:null,weights:[],vax:[],contr:[],cActive:null,mala:[]}}
+const VAX=[
+ ['Ao nascer',[['bcg','BCG'],['hepb','Hepatite B']]],
+ ['2 meses',[['penta1','Pentavalente, 1ª dose'],['vip1','Poliomielite (VIP), 1ª dose'],['pneu1','Pneumocócica, 1ª dose'],['rota1','Rotavírus, 1ª dose']]],
+ ['3 meses',[['menc1','Meningocócica C, 1ª dose']]],
+ ['4 meses',[['penta2','Pentavalente, 2ª dose'],['vip2','Poliomielite (VIP), 2ª dose'],['pneu2','Pneumocócica, 2ª dose'],['rota2','Rotavírus, 2ª dose']]],
+ ['5 meses',[['menc2','Meningocócica C, 2ª dose']]],
+ ['6 meses',[['penta3','Pentavalente, 3ª dose'],['vip3','Poliomielite (VIP), 3ª dose'],['flu','Influenza (gripe), a partir dos 6 meses'],['covid','Covid-19, a partir dos 6 meses (esquema da UBS)']]],
+ ['9 meses',[['fa','Febre amarela']]],
+ ['12 meses',[['scr','Tríplice viral (sarampo, caxumba, rubéola)'],['pneuR','Pneumocócica, reforço'],['acwy','Meningocócica ACWY, reforço']]]
+];
+const MALA=[
+ ['Documentos',['Documento com foto e cartão do SUS','Caderneta da gestante e exames do pré-natal','Plano de saúde, se tiver']],
+ ['Para você',['Camisolas ou pijamas abertos na frente','Sutiãs de amamentação','Absorventes noturnos','Calcinhas confortáveis','Chinelo e itens de higiene']],
+ ['Para o bebê',['Bodies e macacões (2 por dia)','Meias, luvas e touca','Mantinha','Fraldas do tamanho RN','Roupa para a saída da maternidade']]
+];
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st)st=sample();
+st=Object.assign(blank(),st);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const $=id=>document.getElementById(id);
+const hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
+const sideName=s=>s==='E'?'esquerdo':'direito';
+function days(){if(!st.birth)return null;const b=new Date(st.birth+'T00:00');return Math.floor((Date.now()-b)/864e5)}
+
+function renderHead(){
+  $('babyName').textContent=st.name||'Meu Bebê em Dia';
+  const d=days();
+  const g=st.dpp?280-Math.round((new Date(st.dpp+'T00:00')-new Date(new Date().toDateString()))/864e5):null;
+  $('age').innerHTML=d==null&&g!=null&&g>=0&&g<=300?'<b>'+Math.floor(g/7)+'</b> semanas de gestação':d==null?'Toque em “Editar bebê” para começar':'<b>'+d+'</b> '+(d===1?'dia':'dias')+' de vida';
+  $('demo').hidden=!st.demo;
+}
+function renderFeeds(){
+  const today=st.feeds.filter(f=>isToday(f.t)).sort((a,b)=>b.t-a.t);
+  const last=st.feeds.slice().sort((a,b)=>b.t-a.t)[0];
+  const next=last?(last.s==='E'?'D':'E'):null;
+  $('nextSide').innerHTML=last?'Última mamada às <b>'+hm(last.t)+'</b>, no peito '+sideName(last.s)+'. Comece agora pelo <b>'+sideName(next)+'</b>.':'Toque no peito em que o bebê vai mamar.';
+  ['bL','bR'].forEach(id=>{const b=$(id),s=b.dataset.side,on=st.active&&st.active.s===s;
+    b.classList.toggle('on',!!on);b.classList.toggle('next',!st.active&&s===next);
+    b.querySelector('small').textContent=on?'tocar para terminar':(s===next&&!st.active?'sugerido agora':'tocar para começar');});
+  $('timer').hidden=!st.active;
+  $('mCount').textContent=today.length;
+  $('mList').innerHTML=today.map(f=>'<li><span>'+hm(f.t)+' · peito '+sideName(f.s)+'</span><span>'+f.d+' min <button class="x" aria-label="Apagar" data-del="f'+f.t+'">×</button></span></li>').join('')||'<li><span class="hint">Nenhuma mamada anotada hoje.</span></li>';
+}
+function tick(){if(!st.active)return;const s=Math.floor((Date.now()-st.active.t)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+setInterval(tick,1000);
+function toggleSide(s){
+  if(st.active&&st.active.s===s){st.feeds.push({s:s,t:st.active.t,d:Math.max(1,Math.round((Date.now()-st.active.t)/60000))});st.active=null}
+  else{if(st.active)st.feeds.push({s:st.active.s,t:st.active.t,d:Math.max(1,Math.round((Date.now()-st.active.t)/60000))});st.active={s:s,t:Date.now()}}
+  save();renderFeeds();tick();renderSummary();
+}
+function renderDiapers(){
+  const today=st.diapers.filter(f=>isToday(f.t)).sort((a,b)=>b.t-a.t);
+  const x=today.filter(f=>f.k==='x').length,c=today.filter(f=>f.k==='c').length;
+  $('sXixi').textContent=x+' hoje';$('sCoco').textContent=c+' hoje';$('fWet').textContent=x;
+  $('fBar').style.width=Math.min(100,x/6*100)+'%';
+  const p=$('fPill'),d=days();
+  if(x>=6){p.className='pill ok';p.textContent='Meta do dia alcançada'}
+  else if(d!=null&&d<5){p.className='pill wait';p.textContent='Nos primeiros 5 dias o número vai subindo aos poucos'}
+  else{p.className='pill wait';p.textContent='Faltam '+(6-x)+' para a meta do dia'}
+  $('fList').innerHTML=today.map(f=>'<li><span>'+hm(f.t)+' · '+(f.k==='x'?'xixi':'cocô')+'</span><button class="x" aria-label="Apagar" data-del="d'+f.t+'">×</button></li>').join('')||'<li><span class="hint">Nenhuma fralda anotada hoje.</span></li>';
+}
+function addDiaper(k){st.diapers.push({k:k,t:Date.now()});save();renderDiapers();renderSummary()}
+function renderSigns(){
+  $('signs').innerHTML=SIGNS.map((s,i)=>'<label class="chk"><input type="checkbox" id="sg'+i+'" '+(st.signs.includes(i)?'checked':'')+'><span>'+s+'</span></label>').join('');
+  $('go').hidden=!st.signs.length;
+}
+function renderSummary(){
+  const fe=st.feeds.filter(f=>isToday(f.t)),di=st.diapers.filter(f=>isToday(f.t));
+  const lastF=st.feeds.slice().sort((a,b)=>b.t-a.t)[0];
+  const lines=[
+    'Bebê: '+(st.name||'—')+(days()!=null?' · '+days()+' dias de vida':''),
+    'Agora: '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),
+    'Sinais: '+(st.signs.length?st.signs.map(i=>SIGNS[i]).join('; '):'nenhum marcado'),
+    'Temperatura: '+(st.temp||'não medida'),
+    'Mamadas hoje: '+fe.length+(lastF?' (última às '+hm(lastF.t)+')':''),
+    'Fraldas hoje: '+di.filter(f=>f.k==='x').length+' com xixi, '+di.filter(f=>f.k==='c').length+' com cocô',
+    'Remédio: '+(st.med||'nenhum')
+  ];
+  $('summary').value=lines.join('\n');
+}
+const TABS=['gesta','mama','fralda','sono','peso','vacina','alerta'];
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const dur=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function renderGesta(){
+  const box=$('gWeeks');
+  if(!st.dpp){box.innerHTML='<p class="hint">Preencha a data provável do parto em “Editar bebê” para ver as semanas de gestação.</p>';}
+  else{const left=Math.round((new Date(st.dpp+'T00:00')-new Date(new Date().toDateString()))/864e5);const g=280-left;
+    box.innerHTML=g<0||g>300?'<p class="hint">Confira a data provável do parto.</p>':'<div class="weeks">'+Math.floor(g/7)+' semanas'+(g%7?' e '+(g%7)+(g%7===1?' dia':' dias'):'')+'</div><p class="hint">'+(left>0?'Faltam cerca de '+left+' dias para a data provável do parto.':'Você já passou da data provável. Mantenha o acompanhamento com a sua equipe.')+'</p>';}
+  const list=st.contr.slice().sort((a,b)=>b.t-a.t).slice(0,8);
+  $('cBtn').textContent=st.cActive?'Passou a contração':'Começou a contração';
+  $('cTimer').hidden=!st.cActive;
+  $('cList').innerHTML=list.map((c,i)=>{const prev=list[i+1];return '<li><span>'+hm(c.t)+' · durou '+Math.round(c.d/1000)+' s</span><span>'+(prev?'intervalo '+dur(c.t-prev.t):'')+' <button class="x" aria-label="Apagar" data-del="c'+c.t+'">×</button></span></li>'}).join('');
+  const last=list.slice(0,4);const p=$('cPill');
+  if(last.length>=4){const iv=(last[0].t-last[3].t)/3/60000;p.hidden=false;p.textContent='Intervalo médio: '+iv.toFixed(1).replace('.',',')+' min';p.className='pill '+(iv<=5?'ok':'wait')}else p.hidden=true;
+  $('mala').innerHTML=MALA.map(([g,items])=>'<div class="vax"><h3>'+g+'</h3>'+items.map(it=>'<label class="chk"><input type="checkbox" data-mala="'+it+'" '+(st.mala.includes(it)?'checked':'')+'><span>'+it+'</span></label>').join('')+'</div>').join('');
+}
+function renderSono(){
+  $('sBtn').textContent=st.sleeping?'Acordou':'Dormiu agora';
+  $('sTimer').hidden=!st.sleeping;
+  const since=Date.now()-24*H;let tot=st.sleeps.reduce((a,s)=>a+Math.max(0,s.e-Math.max(s.t,since)),0);
+  if(st.sleeping)tot+=Date.now()-Math.max(st.sleeping,since);
+  $('sTotal').textContent=dur(tot);
+  const list=st.sleeps.filter(s=>s.e>since).sort((a,b)=>b.t-a.t);
+  $('sList').innerHTML=list.map(s=>'<li><span>'+hm(s.t)+' até '+hm(s.e)+'</span><span>'+dur(s.e-s.t)+' <button class="x" aria-label="Apagar" data-del="s'+s.t+'">×</button></span></li>').join('')||'<li><span class="hint">Nenhum sono anotado nas últimas 24 horas.</span></li>';
+}
+function renderPeso(){
+  if(!$('wDate').value)$('wDate').value=dISO(0);
+  const list=st.weights.slice().sort((a,b)=>a.d<b.d?1:-1);
+  const first=st.weights.slice().sort((a,b)=>a.d<b.d?-1:1)[0];
+  $('wList').innerHTML=list.map((w,i)=>{const prev=list[i+1];const diff=prev?Math.round((w.kg-prev.kg)*1000):null;
+    return '<li><span>'+w.d.split('-').reverse().join('/')+' · <b>'+w.kg.toFixed(3).replace('.',',')+' kg</b></span><span>'+(diff==null?'primeiro registro':(diff>=0?'+':'')+diff+' g')+' <button class="x" aria-label="Apagar" data-del="w'+w.d+'">×</button></span></li>'}).join('')||'<li><span class="hint">Anote o peso do nascimento e o de cada consulta.</span></li>';
+}
+function renderVax(){
+  $('vax').innerHTML=VAX.map(([age,items])=>'<h3>'+age+'</h3>'+items.map(([id,n])=>'<label class="chk"><input type="checkbox" data-vax="'+id+'" '+(st.vax.includes(id)?'checked':'')+'><span>'+n+'</span></label>').join('')).join('');
+}
+setInterval(()=>{if(st.cActive)$('cTimer').textContent=fmt(Date.now()-st.cActive);if(st.sleeping){const m=Math.floor((Date.now()-st.sleeping)/60000);$('sTimer').textContent=Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'min'}},1000);
+function show(tab){TABS.forEach(t=>{$('p-'+t).hidden=t!==tab;$('t-'+t).setAttribute('aria-selected',t===tab)});try{localStorage.setItem(KEY+'-tab',tab)}catch(e){}}
+function openSetup(){$('setup').hidden=false;$('inName').value=st.demo?'':st.name||'';$('inBirth').value=st.demo?'':st.birth||'';$('inDpp').value=st.demo?'':st.dpp||'';$('inName').focus()}
+
+$('bL').onclick=()=>toggleSide('E');$('bR').onclick=()=>toggleSide('D');
+$('bXixi').onclick=()=>addDiaper('x');$('bCoco').onclick=()=>addDiaper('c');
+TABS.forEach(t=>$('t-'+t).onclick=()=>show(t));
+$('cBtn').onclick=()=>{if(st.cActive){st.contr.push({t:st.cActive,d:Date.now()-st.cActive});st.cActive=null}else st.cActive=Date.now();save();renderGesta()};
+$('sBtn').onclick=()=>{if(st.sleeping){st.sleeps.push({t:st.sleeping,e:Date.now()});st.sleeping=null}else st.sleeping=Date.now();save();renderSono()};
+$('wAdd').onclick=()=>{const kg=parseFloat(String($('wKg').value).replace(',','.')),d=$('wDate').value;if(!d||!(kg>0.5&&kg<20)){$('wKg').focus();return}
+  st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d:d,kg:kg});$('wKg').value='';save();renderPeso()};
+document.addEventListener('change',e=>{const v=e.target.dataset;if(v.vax){st.vax=e.target.checked?[...new Set([...st.vax,v.vax])]:st.vax.filter(x=>x!==v.vax);save()}
+  if(v.mala){st.mala=e.target.checked?[...new Set([...st.mala,v.mala])]:st.mala.filter(x=>x!==v.mala);save()}});
+$('editBtn').onclick=openSetup;$('startBtn').onclick=openSetup;$('cancelSetup').onclick=()=>{$('setup').hidden=true};
+$('setup').onsubmit=e=>{e.preventDefault();
+  if(st.demo)st=blank();
+  st.name=$('inName').value.trim();st.birth=$('inBirth').value;st.dpp=$('inDpp').value;save();$('setup').hidden=true;renderAll();
+  if(!st.birth&&st.dpp)show('gesta')};
+document.addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.del;if(!d)return;const t=+d.slice(1);
+  if(d[0]==='f')st.feeds=st.feeds.filter(f=>f.t!==t);else if(d[0]==='d')st.diapers=st.diapers.filter(f=>f.t!==t);
+  else if(d[0]==='s')st.sleeps=st.sleeps.filter(f=>f.t!==t);else if(d[0]==='c')st.contr=st.contr.filter(f=>f.t!==t);
+  else if(d[0]==='w')st.weights=st.weights.filter(w=>w.d!==d.slice(1));save();renderAll()});
+$('signs').addEventListener('change',e=>{const i=+e.target.id.slice(2);st.signs=e.target.checked?[...new Set([...st.signs,i])]:st.signs.filter(x=>x!==i);save();$('go').hidden=!st.signs.length;renderSummary()});
+$('inTemp').oninput=e=>{st.temp=e.target.value;save();renderSummary()};
+$('inMed').oninput=e=>{st.med=e.target.value;save();renderSummary()};
+$('copyBtn').onclick=async()=>{const b=$('copyBtn');try{await navigator.clipboard.writeText($('summary').value);b.textContent='Resumo copiado'}catch(e){$('summary').select();b.textContent='Texto selecionado: copie com o dedo'}setTimeout(()=>b.textContent='Copiar resumo',2500)};
+function renderAll(){renderHead();renderFeeds();renderDiapers();renderSigns();renderGesta();renderSono();renderPeso();renderVax();$('inTemp').value=st.temp||'';$('inMed').value=st.med||'';renderSummary();tick()}
+renderAll();
+try{const t=localStorage.getItem(KEY+'-tab');if(t)show(t)}catch(e){}
+})();
+</script>
+</body></html>
