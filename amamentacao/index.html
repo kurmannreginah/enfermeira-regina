@@ -203,6 +203,10 @@ fbq('track','ViewContent',{content_name:'Amamentação com Leveza',value:67,curr
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="pay.kiwify.com.br"]');if(a)fbq('track','InitiateCheckout',{content_name:'Amamentação com Leveza',value:67,currency:'BRL'});});
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=192744874953400&ev=PageView&noscript=1"/></noscript>
+<script>
+// repassa utm_* e fbclid do anúncio para o checkout da Kiwify (atribuição das vendas)
+document.addEventListener('DOMContentLoaded',function(){var q=location.search.replace(/^\?/,'');if(!q)return;document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){a.href+= (a.href.indexOf('?')<0?'?':'&')+q;});});
+</script>
 </head>
 <body>
 
@@ -346,7 +350,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
       <h2>Oi, eu sou a Enfermeira Regina</h2>
       <p>Sou enfermeira e professora, e meu trabalho é ajudar mães de primeira viagem a cuidar do recém-nascido com segurança e confiança.</p>
       <p>Escolhi este curso porque ele vai direto ao que mais faz falta nos primeiros dias: a pega correta e os cuidados com as mamas, explicados de forma simples e acolhedora.</p>
-      <p>Fale comigo no Instagram: <a href="https://www.instagram.com/enfermeirareginarn/" target="_blank" rel="noopener">@enfermeirareginarn</a></p>
+      <p>Fale comigo no Instagram: <a href="https://www.instagram.com/enfermeira.regina.kurmann/" target="_blank" rel="noopener">@enfermeira.regina.kurmann</a></p>
     </div>
   </div>
 </section>
