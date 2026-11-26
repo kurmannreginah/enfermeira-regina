@@ -68,6 +68,8 @@ section { padding-block: clamp(52px, 7vw, 92px); }
 @media (min-width: 900px) { .hero-photo { position: absolute; inset: 0 0 0 50%; } }
 .byline { font-size: .95rem; color: var(--ink-soft); border-left: 3px solid var(--peach); padding-left: 14px; }
 .byline b { color: var(--ink); }
+.byline { display: flex; gap: 14px; align-items: center; }
+.byline img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--peach); }
 
 /* pain */
 .pain { background: var(--peach-soft); }
@@ -221,7 +223,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=location.search.re
         <a class="cta" href="https://pay.kiwify.com.br/0LrTQhB" target="_blank" rel="noopener">Quero o curso + app por R$ 67</a>
         <div class="reassure"><span>Aulas curtas em vídeo</span><span>App de bônus</span><span>Garantia de 7 dias</span></div>
       </div>
-      <p class="byline">Curso selecionado e acompanhado pela <b>Enfermeira Regina</b>, enfermeira e professora, que ajuda mães de primeira viagem a cuidar do recém-nascido com segurança.</p>
+      <p class="byline"><img src="img/regina.jpg" alt="Enfermeira Regina" width="64" height="64"><span>Com a <b>Enfermeira Regina</b>, enfermeira e professora. Ficou com dúvida durante as aulas? É só me chamar no Instagram que eu te oriento.</span></p>
     </div>
   </div>
   <div class="hero-photo" role="img" aria-label="Mãe sorrindo com o recém-nascido no colo"></div>
@@ -266,7 +268,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=location.search.re
       <span class="eyebrow">Tudo o que está incluído</span>
       <h2 style="margin-top:10px">Vídeo para entender, PDF para consultar</h2>
       <ul>
-        <li><div><b>9 módulos em vídeo</b><span>Aulas curtas para assistir no celular, até no intervalo entre as mamadas.</span></div></li>
+        <li><div><b>Curso completo em vídeo</b><span>Aulas curtas para assistir no celular, até no intervalo entre as mamadas.</span></div></li>
         <li><div><b>Guia de apoio em PDF</b><span>Colostro, pega, benefícios do leite, desafios comuns e amamentação na volta ao trabalho, para consultar quando precisar.</span></div></li>
         <li><div><b>Bônus: app Mamãe Nutre</b><span>Protocolos, receitas e chás no seu celular para apoiar a produção de leite.</span></div></li>
         <li><div><b>Acesso imediato</b><span>Você recebe o login por e-mail logo após o pagamento.</span></div></li>
@@ -317,9 +319,10 @@ document.addEventListener('DOMContentLoaded',function(){var q=location.search.re
         <span class="eyebrow">Amamentação com Leveza</span>
         <h2 style="margin-top:8px">O que você recebe hoje</h2>
         <ul class="receipt">
-          <li><span>Curso completo em vídeo (9 módulos)</span><span>incluso</span></li>
+          <li><span>Curso completo em vídeo, módulo a módulo</span><span>incluso</span></li>
           <li><span>Guia de apoio em PDF</span><span>incluso</span></li>
           <li><span>Acesso pelo celular ou computador</span><span>incluso</span></li>
+          <li><span>Tirar dúvidas comigo pelo Instagram</span><span>incluso</span></li>
           <li><span>🎁 Bônus: app Mamãe Nutre (14 protocolos, receitas e chás)</span><span>presente</span></li>
         </ul>
       </div>
@@ -344,16 +347,19 @@ document.addEventListener('DOMContentLoaded',function(){var q=location.search.re
 
 <section class="author">
   <div class="wrap author-grid">
-    <img src="img/foto2.jpg" alt="Mãe abraçando o recém-nascido no sofá" width="1000" height="562" loading="lazy">
+    <img src="img/regina.jpg" alt="Enfermeira Regina sorrindo" width="720" height="720" loading="lazy" style="max-width:420px;justify-self:center">
     <div class="stack">
-      <span class="eyebrow">Quem indica este curso</span>
+      <span class="eyebrow">Quem vai estar com você</span>
       <h2>Oi, eu sou a Enfermeira Regina</h2>
       <p>Sou enfermeira e professora, e meu trabalho é ajudar mães de primeira viagem a cuidar do recém-nascido com segurança e confiança.</p>
-      <p>Escolhi este curso porque ele vai direto ao que mais faz falta nos primeiros dias: a pega correta e os cuidados com as mamas, explicados de forma simples e acolhedora.</p>
+      <p>Indico este curso porque ele vai direto ao que mais faz falta nos primeiros dias: a pega correta e os cuidados com as mamas, explicados de forma simples e acolhedora.</p>
+      <p>E você não fica sozinha com as aulas: se travar em alguma dúvida, me manda mensagem no Instagram e eu te respondo.</p>
       <p>Fale comigo no Instagram: <a href="https://www.instagram.com/enfermeira.regina.kurmann/" target="_blank" rel="noopener">@enfermeira.regina.kurmann</a></p>
     </div>
   </div>
 </section>
+
+<!-- DEPOIMENTOS: entra aqui o vídeo da cliente quando chegar (nunca publicar depoimento inventado) -->
 
 <section class="faq">
   <div class="wrap">
